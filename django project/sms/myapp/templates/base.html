@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Student Management System{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <div class="top-title">
+        <h1>🎓 Student Management System</h1>
+    </div>
+    <header class="main-header">
+        <nav>
+            <a href="{% url 'students:list' %}">Dashboard</a>
+            <a href="{% url 'students:add' %}">Add Student</a> 
+        </nav>
+    </header>
+    <main class="content-area">
+        {% if messages %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html> 
+
+

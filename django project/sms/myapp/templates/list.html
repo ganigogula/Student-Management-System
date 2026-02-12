@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Students Dashboard{% endblock %}
+{% block content %}
+<h2>Students Info</h2>
+
+<form method="get" style="margin-bottom: 20px;">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search Student..." />
+  <button type="submit">Search</button>
+</form>
+{% if students %}
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    {% for s in students %}
+        <div style="background: #fff; padding: 20px; margin-bottom: 20px; 
+                    border-radius: 10px; width: 350px; box-shadow: 0 0 8px rgba(0,0,0,0.1);">
+            <p><strong>Roll Number:</strong> {{ s.roll_no }}</p>
+            <p><strong>Name:</strong> {{ s.name }}</p>
+            <p><strong>Email:</strong> {{ s.email }}</p>
+            <p><strong>Course:</strong> {{ s.course }}</p>
+            <p><strong>DOB:</strong> {{ s.dob }}</p>
+            <p>
+                <a href="{% url 'students:edit' s.pk %}">Edit</a> |
+                <a href="{% url 'students:delete' s.pk %}" style="color:red;">Delete</a>
+            </p>
+        </div>
+    {% endfor %}
+    </div>
+{% else %}
+    <p>No students found</p>
+{% endif %}
+{% endblock %}
